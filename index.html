@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>福全時間銀行夥伴分類</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="手機點選用的名單分類頁。每位夥伴一列，點選五個分類之一，上方即時顯示各類人數與完成進度，可篩選未分類的人，完成後可一鍵複製結果。像一份可勾選的點名表。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mut:light-dark(#5a6070,#9aa1b2);--line:light-dark(#d5d9e2,#2b3140);--acc:light-dark(#0b4f8a,#6fb0ff);--sel:light-dark(#0b4f8a,#3d8ee6);--chip:light-dark(#f3f5f9,#1a1f29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap">
+</head><body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:12px 14px 10px}
+h1{font-size:22px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 8px}
+.bar{height:8px;background:var(--chip);border-radius:4px;overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--acc);width:0}
+.tot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.tot button{font:inherit;font-size:13px;line-height:1.2;padding:6px 2px;border:1.5px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);min-height:44px}
+.tot button b{display:block;font-size:18px}
+.tot button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<style>
+#lk{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px}
+#lk form{width:min(360px,100%);display:grid;gap:12px}
+#lk h2{font-size:24px;margin:0}#lk p{margin:0;color:var(--mut);font-size:15px}
+#lk input{font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink)}
+#lk button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:10px;background:var(--ink);color:var(--bg)}
+#er{color:#c1121f;min-height:1.4em}
+</style>
+<div id="lk"><form id="lf"><h2>福全時間銀行夥伴分類</h2><p>名單含個人資料，請輸入密碼開啟</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼">
+<button type="submit">開啟</button><p id="er" role="alert"></p></form></div>
+<header>
+<h1>福全時間銀行夥伴分類</h1>
+<p class="sub" id="sub">請先輸入密碼</p>
+<div class="bar"><i id="pg"></i></div>
+<div class="tot" id="tot"></div>
+</header>
+<style>
+main{max-width:760px;margin:0 auto;padding:6px 10px 120px}
+.leg{font-size:13px;color:var(--mut);margin:8px 4px}
+.r{border-bottom:1px solid var(--line);padding:10px 4px}
+.nm{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.nm span{color:var(--mut);font-size:14px;width:34px}.nm b{font-size:19px}
+.nm em{font-style:normal;font-size:13px;color:var(--acc);margin-left:auto}
+.ops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.ops button{font:inherit;font-size:14px;line-height:1.15;min-height:44px;padding:4px 2px;border:1.5px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink)}
+.ops button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff;font-weight:700}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<main>
+<p class="leg">1 核心夥伴｜2 資深夥伴｜3 青年參與者｜4 服務對象／家庭成員｜5 合作單位與社會企業夥伴</p>
+<div id="list"></div>
+</main>
+<style>
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+footer button{font:inherit;font-weight:700;min-height:48px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);padding:0 18px;flex:1}
+footer small{color:var(--mut);font-size:13px;flex:1.3}
+</style>
+<footer><small id="st">尚未儲存</small><button id="cp" type="button">複製分類結果</button></footer>
+<script>
+{
+let P=[];
+const C=['核心夥伴','資深夥伴','青年參與者','服務對象／家庭成員','合作單位與社會企業夥伴'];
+const S=['核心','資深','青年','服務對象','合作單位'];
+const K='fq-pick-v1';
+let pick={};try{pick=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+let filt=null,db=null;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tot(){
+  const n=[0,0,0,0,0];let done=0;
+  for(const [no] of P){const v=pick[no];if(v){n[v-1]++;done++}}
+  $('pg').style.width=(done/P.length*100)+'%';
+  $('sub').textContent=`共 ${P.length} 人｜已分類 ${done} 人，未分類 ${P.length-done} 人`;
+  $('tot').innerHTML=[['0','未分類',P.length-done]].concat(['核心','資深','青年','服務','合作'].map((s,i)=>[String(i+1),s,n[i]])).map(([k,l,c])=>`<button type="button" data-f="${k}" aria-pressed="${filt===k}">${l}<b>${c}</b></button>`).join('');
+}
+function row(no,nm){
+  const v=pick[no]||0;
+  return `<div class="r" id="r${no}"><div class="nm"><span>${no}</span><b>${esc(nm)}</b><em>${v?esc(C[v-1]):''}</em></div><div class="ops">${S.map((s,i)=>`<button type="button" data-no="${no}" data-v="${i+1}" aria-pressed="${v===i+1}">${i+1}<br>${s}</button>`).join('')}</div></div>`;
+}
+function list(){
+  const rs=P.filter(([no])=>filt===null||(filt==='0'?!pick[no]:String(pick[no]||'')===filt));
+  $('list').innerHTML=rs.length?rs.map(([no,nm])=>row(no,nm)).join(''):'<p class="leg">這一類目前沒有人。</p>';
+}
+function upd(no){const r=$('r'+no);if(!r)return;const nm=P.find(p=>p[0]===no)[1];r.outerHTML=row(no,nm)}
+function save(no){
+  try{localStorage.setItem(K,JSON.stringify(pick))}catch(e){}
+  if(false){db.doc('picks/'+no).set({no,name:P.find(p=>p[0]===no)[1],cat:pick[no]?C[pick[no]-1]:'',at:Date.now()}).then(()=>{$('st').textContent='已儲存 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}).catch(()=>{$('st').textContent='已存在本機（雲端無寫入權限）'})}
+  else $('st').textContent='已存在本機';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.no){const no=b.dataset.no,v=+b.dataset.v;pick[no]=pick[no]===v?0:v;if(!pick[no])delete pick[no];upd(no);tot();save(no);if(filt!==null)setTimeout(list,250);return}
+  if(b.dataset.f!==undefined){filt=filt===b.dataset.f?null:b.dataset.f;tot();list();window.scrollTo({top:0});return}
+  if(b.id==='cp'){
+    const out=C.map((c,i)=>{const ns=P.filter(([no])=>pick[no]===i+1).map(([no,nm])=>`${no} ${nm}`);return `【${c}】${ns.length}人\n${ns.join('、')||'（無）'}`});
+    const un=P.filter(([no])=>!pick[no]).map(([no,nm])=>`${no} ${nm}`);
+    if(un.length)out.push(`【未分類】${un.length}人\n${un.join('、')}`);
+    const t='福全時間銀行夥伴分類\n'+out.join('\n\n');
+    navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製，可貼到 LINE';setTimeout(()=>b.textContent='複製分類結果',2500)}).catch(()=>{b.textContent='無法複製，請截圖';setTimeout(()=>b.textContent='複製分類結果',2500)});
+  }
+});
+function boot(){tot();list();}
+
+const B={"s": "JQ4y+yOhRIyb+cmCy+4aDg==", "i": "xtOOAZG46r7cBQpS", "n": 600000, "c": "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"};
+const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(B.s),iterations:B.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(B.i)},k,d64(B.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('er').textContent='解鎖中…';
+  try{P=await open_($('pw').value);try{sessionStorage.setItem('fq-k',$('pw').value)}catch(x){}$('lk').remove();boot()}
+  catch(x){$('er').textContent='密碼不正確，請再試一次'}});
+(async()=>{let k=null;try{k=sessionStorage.getItem('fq-k')}catch(x){}if(k){try{P=await open_(k);$('lk').remove();boot()}catch(x){}}})();
+}
+</script>
+</body></html>
