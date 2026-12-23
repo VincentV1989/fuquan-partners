@@ -23,20 +23,9 @@ h1{font-size:22px;line-height:1.15;margin:0 0 4px}
 .tot button b{display:block;font-size:18px}
 .tot button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 </style>
-<style>
-#lk{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px}
-#lk form{width:min(360px,100%);display:grid;gap:12px}
-#lk h2{font-size:24px;margin:0}#lk p{margin:0;color:var(--mut);font-size:15px}
-#lk input{font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink)}
-#lk button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:10px;background:var(--ink);color:var(--bg)}
-#er{color:#c1121f;min-height:1.4em}
-</style>
-<div id="lk"><form id="lf"><h2>福全時間銀行夥伴分類</h2><p>名單含個人資料，請輸入密碼開啟</p>
-<input id="pw" type="password" autocomplete="current-password" placeholder="密碼" aria-label="密碼">
-<button type="submit">開啟</button><p id="er" role="alert"></p></form></div>
 <header>
 <h1>福全時間銀行夥伴分類</h1>
-<p class="sub" id="sub">請先輸入密碼</p>
+<p class="sub" id="sub">共 102 人｜點選每位夥伴的分類，會存在這支手機</p>
 <div class="bar"><i id="pg"></i></div>
 <div class="tot" id="tot"></div>
 </header>
@@ -64,7 +53,7 @@ footer small{color:var(--mut);font-size:13px;flex:1.3}
 <footer><small id="st">尚未儲存</small><button id="cp" type="button">複製分類結果</button></footer>
 <script>
 {
-let P=[];
+const P=[["001", "謝東宏"], ["002", "林淑華"], ["003", "邱瓊慧"], ["004", "張晉通"], ["005", "李清福"], ["006", "黃美雪"], ["007", "洪頤靜"], ["008", "卓永嘉"], ["009", "吳國誠"], ["010", "高櫻芳"], ["011", "施櫻滿"], ["012", "方智顯"], ["013", "陳依蓮"], ["014", "張志豪"], ["015", "張詠忻"], ["016", "李盈瑩"], ["017", "蔡淑娟"], ["018", "許文俊"], ["019", "江曉貞"], ["020", "高祤浵"], ["021", "沈沛晴"], ["022", "涂建成"], ["023", "沈玲伊"], ["024", "郭瓊薇"], ["025", "吳尚樺"], ["026", "陳約伸"], ["027", "孫淑玲"], ["028", "李佩珊"], ["029", "鄭斐青"], ["030", "鄭素玲"], ["031", "王志仁"], ["032", "施詠齡"], ["033", "張光潔"], ["034", "韓玉綉"], ["035", "曾祥珮"], ["036", "辜永展"], ["037", "陳運招"], ["038", "林若蓁"], ["039", "林昱君"], ["040", "陳品君"], ["041", "林春註"], ["042", "蔡佳蓁"], ["043", "鄭秀嫻"], ["044", "林全錄"], ["045", "劉依培"], ["046", "蔣雨璋"], ["047", "陳怡陵"], ["048", "蕭仙菊"], ["049", "吳銘龍"], ["050", "時吉男"], ["051", "薛國順"], ["052", "蕭雅珠"], ["053", "周國興"], ["054", "趙世賢"], ["055", "吳佳益"], ["056", "劉秀絨"], ["057", "李念思"], ["058", "何佳霖"], ["059", "許維禎"], ["060", "劉平義"], ["061", "余惠琴"], ["062", "吳秋璊"], ["063", "呂介豪"], ["064", "吳宇舒"], ["065", "黃綵婕"], ["066", "陳中正"], ["067", "許雅雯"], ["068", "黃美麗"], ["069", "吳雪梅"], ["070", "李家綺"], ["071", "張玉玲"], ["072", "高春勤"], ["073", "徐偉格"], ["074", "張小慈"], ["075", "吳美娟"], ["076", "郭賢宗"], ["077", "李宥蓁媽媽"], ["078", "殷啟鐘"], ["079", "吳清波"], ["080", "郭志忠"], ["081", "林新佩"], ["082", "陳佳慧"], ["083", "李宥蓁"], ["084", "李芝蓁"], ["085", "劉雅玲"], ["086", "張太平"], ["087", "余碧姬"], ["088", "陳莉之"], ["090", "謝幸芬"], ["091", "胡麗華"], ["092", "蔡謝理事長"], ["093", "鄭進龍"], ["094", "江慶隆"], ["095", "王秀貞"], ["096", "羅絹淳"], ["097", "黃連娣"], ["098", "鄭炎宋"], ["099", "余碧姬"], ["100", "柯秀華"], ["101", "黃連娣"], ["102", "買秀珍"], ["103", "黃連金"]];
 const C=['核心夥伴','資深夥伴','青年參與者','服務對象／家庭成員','合作單位與社會企業夥伴'];
 const S=['核心','資深','青年','服務對象','合作單位'];
 const K='fq-pick-v1';
@@ -105,20 +94,7 @@ document.addEventListener('click',e=>{
     navigator.clipboard.writeText(t).then(()=>{b.textContent='已複製，可貼到 LINE';setTimeout(()=>b.textContent='複製分類結果',2500)}).catch(()=>{b.textContent='無法複製，請截圖';setTimeout(()=>b.textContent='複製分類結果',2500)});
   }
 });
-function boot(){tot();list();}
-
-const B={"s": "JQ4y+yOhRIyb+cmCy+4aDg==", "i": "xtOOAZG46r7cBQpS", "n": 600000, "c": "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"};
-const d64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function open_(pw){
-  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d64(B.s),iterations:B.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d64(B.i)},k,d64(B.c));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-$('lf').addEventListener('submit',async e=>{e.preventDefault();$('er').textContent='解鎖中…';
-  try{P=await open_($('pw').value);try{sessionStorage.setItem('fq-k',$('pw').value)}catch(x){}$('lk').remove();boot()}
-  catch(x){$('er').textContent='密碼不正確，請再試一次'}});
-(async()=>{let k=null;try{k=sessionStorage.getItem('fq-k')}catch(x){}if(k){try{P=await open_(k);$('lk').remove();boot()}catch(x){}}})();
+tot();list();
 }
 </script>
 </body></html>
